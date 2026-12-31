@@ -1,0 +1,1 @@
+{"name":"nyc-hide-and-seek","private":true,"type":"module","scripts":{"test":"node test/rules.mjs && node test/q.mjs && node test/play.mjs"},"devDependencies":{"@electric-sql/pglite":"0.6.4","playwright-core":"1.66.1"}}
