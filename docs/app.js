@@ -205,7 +205,7 @@ async join(d){const n=name();if(!n||busy)return;const c=(d.c||$('#cd')?.value||'
 nocode(){history.replaceState(null,'',location.pathname);ui()},
 invite(){share(`Join our NYC hide and seek game: ${location.origin+location.pathname}#${code}`)},
 team:d=>act('team',{team:d.t}),area:d=>act('setup',{area:d.v}),mins:d=>act('setup',{mins:+d.v}),start:()=>act('start',{deck:DECK}),
-async leave(){if(await act('leave'))forget();else if(!me)forget()},next(){ui.map=0;act('next')},overmap(){ui.map=1;ui();if(g.home)MAP.go(g.home.lat,g.home.lon,14)},results(){ui.map=0;ui()},
+async leave(){if(await act('leave'))forget();else if(!me)forget()},next(){ui.map=0;act('next',{},1).then(()=>{v=-1;poll()})},overmap(){ui.map=1;ui();if(g.home)MAP.go(g.home.lat,g.home.lon,14)},results(){ui.map=0;ui()},
 menu:()=>open('menu'),rules:()=>open('rules'),sure:d=>open('sure',d),pause(){act('pause');close()},resume(){act('resume');close()},
 pintoggle(){if(Mem.nopin)delete Mem.nopin;else{Mem.nopin=1;act('nopin',{},1)}sentPin=null;sendPin();drawSheet()},
 zoneon(){act('zone',{in:true});close()},zoneoff:()=>act('zone',{in:false}),give:()=>act('give'),confirm:()=>act('confirm'),deny:()=>act('deny'),found:()=>act('found'),unfound:()=>act('unfound'),

@@ -47,6 +47,6 @@ let l1,l2;window.MAP={
   l1=new Lay('under',base).addTo(map);l2=new Lay('over',over).addTo(map);
   map.on('click',e=>{const p=map.latLngToContainerPoint(e.latlng);view();let b=null,m=30;S.forEach((q,i)=>{const[x,y]=pt(q.la,q.lo),d=Math.hypot(x-p.x,y-p.y);if(d<m){m=d;b=i}});if(b!=null)cb.station(b)})},
  set(o){Object.assign(st,o);l2?.go()},size(){map?.invalidateSize();l1?.go();l2?.go()},center(){const c=map.getCenter();return{lat:c.lat,lon:c.lng}},
- go(la,lo,z){map.setView([la,lo],Math.max(z||0,map.getZoom()))},
- fit(P){if(P.length)map.fitBounds(L.latLngBounds(P).pad(.25),{maxZoom:15,paddingTopLeft:[0,90],paddingBottomRight:[0,80]})}};
+ go(la,lo,z){map.setView([la,lo],Math.max(z||0,map.getZoom()),{animate:false})},
+ fit(P){if(P.length)map.fitBounds(L.latLngBounds(P).pad(.25),{animate:false,maxZoom:15,paddingTopLeft:[0,90],paddingBottomRight:[0,80]})}};
 }

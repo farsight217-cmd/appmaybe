@@ -1,0 +1,16 @@
+// A short round from the real page against the live Supabase project, with street tiles on.
+import {chromium} from 'playwright-core';import http from 'http';import fs from 'fs';import assert from 'assert';
+const T={html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',json:'application/json',woff2:'font/woff2'};let U=process.argv[2],s;
+if(!U){s=http.createServer((q,r)=>{const f='docs'+(q.url==='/'?'/index.html':q.url);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type',T[f.split('.').pop()]||'text/plain');r.end(fs.readFileSync(f))}).listen(8130);U='http://localhost:8130/'}
+const b=await chromium.launch({executablePath:fs.existsSync('/opt/pw-browsers/chromium/chrome-linux/chrome')?'/opt/pw-browsers/chromium/chrome-linux/chrome':'/usr/bin/google-chrome',proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost'}}),errs=[];
+const phone=async(la,lo)=>{const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,geolocation:{latitude:la,longitude:lo},permissions:['geolocation','clipboard-write']});const p=await c.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));p.on('response',async r=>r.status()===400&&console.log('400:',r.request().postData().slice(0,160),await r.text()));return p};
+const t=(p,x)=>p.locator('button:visible',{hasText:x}).first().click(),H=await phone(40.7233,-73.989),K=await phone(40.7527,-73.9772);
+try{await H.goto(U);await H.fill('#nm','Test A');await t(H,'Start a new game');const code=(await H.textContent('.code')).trim();await K.goto(U+'#'+code);await K.fill('#nm','Test B');await t(K,'Join game');await K.locator('.team.s button').click();await H.locator('.team.h button').click();await H.locator('button:enabled',{hasText:'Start the hiding'}).click();
+await t(H,'Pick home station');await H.locator('.item').first().click();await t(H,'We’re hidden');await H.waitForSelector('text=We got a question');await H.waitForTimeout(2500);await H.screenshot({path:'/tmp/live-zone.png'});
+await K.waitForSelector('text=424 stations left');await t(K,'Ask');await K.locator('.item',{hasText:'within 3 miles'}).click();await t(K,'Copy it');await K.waitForTimeout(3500);
+await t(H,'We got a question');await H.locator('.item',{hasText:'within 3 miles'}).click();assert.equal((await H.textContent('.ans')).trim(),'Yes');await t(H,'Draw 2, keep 1');await H.locator('.cwrap .btn').first().click();await t(H,'Done');
+await K.locator('.btn.dark',{hasText:'Yes'}).click();await K.waitForSelector('text=87 stations left');
+await K.context().setGeolocation({latitude:40.7233,longitude:-73.9893});await H.waitForSelector('#spot',{timeout:25000});await H.locator('[aria-label=Close]').click().catch(()=>{});
+await t(K,'Found you');await H.locator('[data-a=confirm]').click();await K.waitForSelector('text=Found at 2 Av');
+for(const p of[H,K]){await t(p,'Set up the next').catch(()=>{});await t(p,'Leave this game');await p.waitForSelector('#nm')}console.log('live round ok')}catch(e){console.log('FAIL',e.message.slice(0,500));await H.screenshot({path:'/tmp/live-h.png'});await K.screenshot({path:'/tmp/live-k.png'})}
+console.log('errors',[...new Set(errs)]);await b.close();s?.close();process.exit();
