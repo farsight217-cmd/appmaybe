@@ -1,8 +1,14 @@
-Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+archivo-cond-800.woff2 is Archivo, cut down to its condensed ExtraBold.
+Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+
+libre-franklin-*.woff2 is Libre Franklin.
+Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin)
+
+Both come from the Fontsource packages on npm.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://openfontlicense.org
 
 
 -----------------------------------------------------------
